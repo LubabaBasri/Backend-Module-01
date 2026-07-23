@@ -1,24 +1,16 @@
 const express = require("express");
 const router = express.Router();
 
-router.get("/", (req, res) => {
-    res.send("Get all loans");
-});
+const loanController = require("../controllers/loan.controller");
 
-router.post("/", (req, res) => {
-    res.send("Loan created successfully");
-});
+router.get("/", loanController.getAllLoans);
 
-router.get("/:id", (req, res) => {
-    res.send(`Get loan with ID: ${req.params.id}`);
-});
+router.post("/", loanController.createLoan);
 
-router.put("/:id", (req, res) => {
-    res.send(`Loan ${req.params.id} updated`);
-});
+router.get("/:id", loanController.getLoanById);
 
-router.delete("/:id", (req, res) => {
-    res.send(`Loan ${req.params.id} deleted`);
-});
+router.put("/:id", loanController.updateLoan);
+
+router.delete("/:id", loanController.deleteLoan);
 
 module.exports = router;
