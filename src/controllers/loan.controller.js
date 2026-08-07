@@ -1,27 +1,55 @@
-const getAllLoans = (req, res) => {
-    res.send("Get all loans");
+const loanService = require('../services/loan.service');
+const HTTP_STATUS = require('../enums/http-status.enum');
+
+const getAllLoans = async (req, res, next) => {
+  try {
+    const loans = await loanService.getAllLoans();
+    res.status(HTTP_STATUS.OK).json(loans);
+  } catch (error) {
+    next(error);
+  }
 };
 
-const createLoan = (req, res) => {
-    res.send("Loan created successfully");
+const createLoan = async (req, res, next) => {
+  try {
+    const loan = await loanService.createLoan(req.body);
+    res.status(HTTP_STATUS.CREATED).json(loan);
+  } catch (error) {
+    next(error);
+  }
 };
 
-const getLoanById = (req, res) => {
-    res.send(`Get loan with ID: ${req.params.id}`);
+const getLoanById = async (req, res, next) => {
+  try {
+    const loan = await loanService.getLoanById(req.params.id);
+    res.status(HTTP_STATUS.OK).json(loan);
+  } catch (error) {
+    next(error);
+  }
 };
 
-const updateLoan = (req, res) => {
-    res.send(`Loan ${req.params.id} updated`);
+const updateLoan = async (req, res, next) => {
+  try {
+    const loan = await loanService.updateLoan(req.params.id, req.body);
+    res.status(HTTP_STATUS.OK).json(loan);
+  } catch (error) {
+    next(error);
+  }
 };
 
-const deleteLoan = (req, res) => {
-    res.send(`Loan ${req.params.id} deleted`);
+const deleteLoan = async (req, res, next) => {
+  try {
+    const result = await loanService.deleteLoan(req.params.id);
+    res.status(HTTP_STATUS.OK).json(result);
+  } catch (error) {
+    next(error);
+  }
 };
 
 module.exports = {
-    getAllLoans,
-    createLoan,
-    getLoanById,
-    updateLoan,
-    deleteLoan,
+  getAllLoans,
+  createLoan,
+  getLoanById,
+  updateLoan,
+  deleteLoan,
 };

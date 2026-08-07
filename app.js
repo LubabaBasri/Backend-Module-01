@@ -1,5 +1,6 @@
 require("dotenv").config();
 
+const errorMiddleware = require("./src/middleware/error.middleware");
 const express = require("express");
 const cors = require("cors");
 const router = require("./src/routes");
@@ -10,6 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api", router);
+app.use(errorMiddleware);
 
 const PORT = process.env.PORT || 5000;
 
