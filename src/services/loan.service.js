@@ -1,42 +1,44 @@
-const { Loan } = require('../../models');
-const NotFoundError = require('../errors/not-found.error');
+const { Loan } = require('../models');
+const { NotFoundError } = require('../errors/app-error');
 
 class LoanService {
-  async getAllLoans() {
-    return await Loan.findAll({
-      order: [['createdAt', 'DESC']],
-    });
-  }
-
-  async createLoan(data) {
-    return await Loan.create(data);
-  }
-
-  async getLoanById(id) {
-    const loan = await Loan.findByPk(id);
-
-    if (!loan) {
-      throw new NotFoundError('Loan not found');
+    async getAllLoans() {
+        return await Loan.findAll({
+            order: [['created_at', 'DESC']],
+        });
     }
 
-    return loan;
-  }
+    async createLoan(data) {
+        return await Loan.create(data);
+    }
 
-  async updateLoan(id, data) {
-    const loan = await this.getLoanById(id);
+    async getLoanById(loanId) {
+        const loan = await Loan.findByPk(loanId);
 
-    await loan.update(data);
+        if (!loan) {
+            throw new NotFoundError('Loan not found');
+        }
 
-    return loan;
-  }
+        return loan;
+    }
 
-  async deleteLoan(id) {
-    const loan = await this.getLoanById(id);
+    async updateLoan(loanId, data) {
+        const loan = await this.getLoanById(loanId);
 
-    await loan.destroy();
+        await loan.update(data);
 
-    return { message: 'Loan deleted successfully' };
-  }
+        return loan;
+    }
+
+    async deleteLoan(loanId) {
+        const loan = await this.getLoanById(loanId);
+
+        await loan.destroy();
+
+        return {
+            message: 'Loan deleted successfully',
+        };
+    }
 }
 
 module.exports = new LoanService();

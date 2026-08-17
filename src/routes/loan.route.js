@@ -1,16 +1,41 @@
-const express = require("express");
+const express = require('express');
+
 const router = express.Router();
 
-const loanController = require("../controllers/loan.controller");
+const loanController = require('../controllers/loan.controller');
 
-router.get("/", loanController.getAllLoans);
+const validateRequest = require('../middleware/validate-request.middleware');
 
-router.post("/", loanController.createLoan);
+const {
+    createLoanSchema,
+    updateLoanSchema,
+} = require('../schemas/loan.schema');
 
-router.get("/:id", loanController.getLoanById);
 
-router.put("/:id", loanController.updateLoan);
+router.get(
+    '/',
+    loanController.getAllLoans
+);
 
-router.delete("/:id", loanController.deleteLoan);
+router.post(
+    '/',
+    validateRequest(createLoanSchema),
+    loanController.createLoan
+);
 
+router.get(
+    '/:loanId',
+    loanController.getLoanById
+);
+
+router.put(
+    '/:loanId',
+    validateRequest(updateLoanSchema),
+    loanController.updateLoan
+);
+
+router.delete(
+    '/:loanId',
+    loanController.deleteLoan
+);
 module.exports = router;

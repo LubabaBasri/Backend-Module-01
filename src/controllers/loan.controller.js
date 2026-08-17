@@ -1,55 +1,46 @@
 const loanService = require('../services/loan.service');
 const HTTP_STATUS = require('../enums/http-status.enum');
+const asyncHandler = require('../middleware/async-handler.middleware');
 
-const getAllLoans = async (req, res, next) => {
-  try {
+const getAllLoans = asyncHandler(async (req, res) => {
     const loans = await loanService.getAllLoans();
+
     res.status(HTTP_STATUS.OK).json(loans);
-  } catch (error) {
-    next(error);
-  }
-};
+});
 
-const createLoan = async (req, res, next) => {
-  try {
+const createLoan = asyncHandler(async (req, res) => {
     const loan = await loanService.createLoan(req.body);
+
     res.status(HTTP_STATUS.CREATED).json(loan);
-  } catch (error) {
-    next(error);
-  }
-};
+});
 
-const getLoanById = async (req, res, next) => {
-  try {
-    const loan = await loanService.getLoanById(req.params.id);
+const getLoanById = asyncHandler(async (req, res) => {
+    const loan = await loanService.getLoanById(req.params.loanId);
+
     res.status(HTTP_STATUS.OK).json(loan);
-  } catch (error) {
-    next(error);
-  }
-};
+});
 
-const updateLoan = async (req, res, next) => {
-  try {
-    const loan = await loanService.updateLoan(req.params.id, req.body);
+const updateLoan = asyncHandler(async (req, res) => {
+    const loan = await loanService.updateLoan(
+        req.params.loanId,
+        req.body
+    );
+
     res.status(HTTP_STATUS.OK).json(loan);
-  } catch (error) {
-    next(error);
-  }
-};
+});
 
-const deleteLoan = async (req, res, next) => {
-  try {
-    const result = await loanService.deleteLoan(req.params.id);
+const deleteLoan = asyncHandler(async (req, res) => {
+    const result = await loanService.deleteLoan(
+        req.params.loanId
+    );
+
     res.status(HTTP_STATUS.OK).json(result);
-  } catch (error) {
-    next(error);
-  }
-};
+});
 
 module.exports = {
-  getAllLoans,
-  createLoan,
-  getLoanById,
-  updateLoan,
-  deleteLoan,
+    getAllLoans,
+    createLoan,
+    getLoanById,
+    updateLoan,
+    deleteLoan,
 };

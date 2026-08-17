@@ -1,11 +1,28 @@
 class AppError extends Error {
-    constructor(message, status) {
+  constructor(message, statusCode) {
       super(message);
-      this.status = status;
-      this.name = this.constructor.name;
-  
+
+      this.statusCode = statusCode;
+      this.isOperational = true;
+
       Error.captureStackTrace(this, this.constructor);
-    }
   }
-  
-  module.exports = AppError;
+}
+
+class NotFoundError extends AppError {
+  constructor(message = 'Resource not found') {
+      super(message, 404);
+  }
+}
+
+class BadRequestError extends AppError {
+  constructor(message = 'Bad request') {
+      super(message, 400);
+  }
+}
+
+module.exports = {
+  AppError,
+  NotFoundError,
+  BadRequestError,
+};

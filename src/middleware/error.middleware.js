@@ -1,11 +1,19 @@
-const HTTP_STATUS = require("../enums/http-status.enum");
+const { AppError } = require('../errors/app-error');
+const HTTP_STATUS = require('../enums/http-status.enum');
 
 const errorMiddleware = (error, req, res, next) => {
+    console.error(error);
 
-    const statusCode = error.statusCode || HTTP_STATUS.INTERNAL_SERVER_ERROR;
+    if (error instanceof AppError) {
+        return res.status(error.statusCode).json({
+            success: false,
+            message: error.message,
+        });
+    }
 
-    res.status(statusCode).json({
-        message: error.message || "Internal Server Error"
+    return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
+        success: false,
+        message: 'Internal server error',
     });
 };
 
